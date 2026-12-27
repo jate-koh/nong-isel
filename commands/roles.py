@@ -2,7 +2,11 @@ import math
 import discord
 from discord.ext import commands
 
-from utils import read_message_txt
+from utils import (
+    MESSAGE_ID_FILE,
+    ensure_runtime_file,
+    read_message_txt,
+)
 from constants import default_configs, default_flags
 
 # TODO:
@@ -180,7 +184,8 @@ class RoleGroupCommands(commands.Cog):
                 self.logger.error("Error adding reactions", json_data=str(error))
 
         # Save the message ID for tracking reactions
-        with open("message_id.txt", "w+", encoding="utf-8") as f:
+        message_file = ensure_runtime_file(MESSAGE_ID_FILE)
+        with message_file.open("w+", encoding="utf-8") as f:
             f.write(str(message.id) + ",")  # Message ID of the initial post
             f.write(
                 ",".join(str(post.id) for post in react_posts)
@@ -409,5 +414,6 @@ class RoleGroupChatCommands(commands.Cog):
 
         # Clear message text
         if clear_txt is True:
-            with open("message_id.txt", "w+", encoding="utf-8") as f:
+            message_file = ensure_runtime_file(MESSAGE_ID_FILE)
+            with message_file.open("w+", encoding="utf-8") as f:
                 f.write("")

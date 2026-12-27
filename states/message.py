@@ -3,6 +3,7 @@ import re
 from discord.ext import commands
 from rich import print
 from sonyflake import SonyFlake
+from utils import TICKET_ID_FILE, ensure_runtime_file
 
 sf = SonyFlake()
 
@@ -73,7 +74,8 @@ class MessagesState(commands.Cog):
 
             # Check if author id is in records
             try:
-                with open("ticket_id.txt", "r", encoding="utf-8") as f:
+                ticket_file = ensure_runtime_file(TICKET_ID_FILE)
+                with ticket_file.open("r", encoding="utf-8") as f:
                     for line in f:
                         if not line:
                             continue
@@ -244,7 +246,8 @@ class MessagesState(commands.Cog):
 
             # Append ticket ID to records
             try:
-                with open("ticket_id.txt", "a", encoding="utf-8") as f:
+                ticket_file = ensure_runtime_file(TICKET_ID_FILE)
+                with ticket_file.open("a", encoding="utf-8") as f:
                     f.write(
                         f"{ticket_id}:{message.author.id}:{channelname}:{ticket_text_channel.id}\n"
                     )

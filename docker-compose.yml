@@ -6,6 +6,5 @@ services:
       - .env
     container_name: ${CONTAINER_NAME:-nong-isel}
     volumes:
-      - ./ticket_id.txt:/usr/src/bot/ticket_id.txt
-      - ./message_id.txt:/usr/src/bot/message_id.txt
+      - ./runtime:/usr/src/bot/runtime
       - ./logs:/usr/src/bot/logs
