@@ -1,5 +1,10 @@
 from constants import default_configs, default_flags
-from commands import InfoCommands, RoleGroupChatCommands, RoleGroupCommands
+from commands import (
+    InfoCommands,
+    QnaCommands,
+    RoleGroupChatCommands,
+    RoleGroupCommands,
+)
 from utilities import get_logger
 
 
@@ -56,6 +61,16 @@ async def setup(bot, configs=None, flags=None):
                 bot=bot,
                 logger=logger,
                 configs=configs,
+            )
+        )
+
+        # Q&A Commands
+        await bot.add_cog(
+            QnaCommands(
+                bot=bot,
+                logger=logger,
+                configs=configs,
+                flags=flags,
             )
         )
 
