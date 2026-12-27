@@ -41,8 +41,8 @@ package = {"version": "1.0", "author": "CU-ISEL", "name": "nong-isel"}
 configs = {
     "token": token,
     "guild_id": guild_id,
-    "admin_role": "TA-Grad",
-    "staff_role": ["TA"],
+    "admin_role": "TA-ISEL",
+    "staff_role": ["Instructor", "TA-CEDT", "TA"],
     "guest_role": "anonymous",
     "role_prefix": "G",
     "group_prefix": "Group-",
