@@ -4,7 +4,7 @@ services:
     restart: unless-stopped
     env_file:
       - .env
-    container_name: nong-isel
+    container_name: ${CONTAINER_NAME:-nong-isel}
     volumes:
       - ./ticket_id.txt:/usr/src/bot/ticket_id.txt
       - ./message_id.txt:/usr/src/bot/message_id.txt
