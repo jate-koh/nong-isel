@@ -8,3 +8,5 @@ services:
     volumes:
       - ./runtime:/usr/src/bot/runtime
       - ./logs:/usr/src/bot/logs
+      - ./settings.py:/usr/src/bot/settings.py:ro
+      - ./assets:/usr/src/bot/assets:ro

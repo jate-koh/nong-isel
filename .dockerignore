@@ -1,0 +1,26 @@
+# Git & editor
+.git
+.gitignore
+.editorconfig
+.vscode
+
+# Docker files
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Python cache & virtualenvs
+**/__pycache__
+*.py[cod]
+.venv
+venv
+
+# Secrets & env files
+.env*
+
+# Non-image / mounted folders
+docs
+runtime
+logs
+assets
+# settings.py   # optional: uncomment if you only ever run via docker compose
