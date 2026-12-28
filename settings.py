@@ -21,7 +21,7 @@ if token == None or guild_id == None:
     sys.exit()
 
 
-with open("./assets/emoji-cp.json", "r") as file:
+with open("./assets/emoji-comnet-cp.json", "r") as file:
     try:
         emojis = json.load(file)
     except json.JSONDecodeError as e:
@@ -41,7 +41,7 @@ package = {"version": "1.0", "author": "CU-ISEL", "name": "nong-isel"}
 configs = {
     "token": token,
     "guild_id": guild_id,
-    "admin_role": "TA-ISEL",
+    "admin_role": "TA-Grad",
     "staff_role": ["Instructor", "TA-CEDT", "TA"],
     "guest_role": "anonymous",
     "role_prefix": "G",
