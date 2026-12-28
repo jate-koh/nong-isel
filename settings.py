@@ -11,6 +11,7 @@ try:
     guild_id = os.getenv("GUILD_ID")
     qna_channel = os.getenv("QNA_CHANNEL")
     qna_category = os.getenv("QNA_CATEGORY")
+    emoji_json_path = os.getenv("EMOJI_JSON_PATH") or "./assets/emoji-comnet-cp.json"
 
 except Exception as error:
     print(f"[b red] Error loading environment variables!")
@@ -21,20 +22,18 @@ if token == None or guild_id == None:
     sys.exit()
 
 
-with open("./assets/emoji-comnet-cp.json", "r") as file:
-    try:
+try:
+    with open(emoji_json_path, "r") as file:
         emojis = json.load(file)
-    except json.JSONDecodeError as e:
-        print(f"[b red] Error loading emojis JSON: {e}")
-        sys.exit()
-    except FileNotFoundError as e:
-        print(f"[b red] File not found: {e}")
-        sys.exit()
-    except Exception as e:
-        print(f"[b red] An unexpected error occurred: {e}")
-        sys.exit()
-    finally:
-        file.close()
+except json.JSONDecodeError as e:
+    print(f"[b red] Error loading emojis JSON: {e}")
+    sys.exit()
+except FileNotFoundError as e:
+    print(f"[b red] File not found: {e}")
+    sys.exit()
+except Exception as e:
+    print(f"[b red] An unexpected error occurred: {e}")
+    sys.exit()
 
 package = {"version": "1.0", "author": "CU-ISEL", "name": "nong-isel"}
 
